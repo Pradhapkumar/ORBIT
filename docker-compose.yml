@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: orbit_db
+    environment:
+      POSTGRES_USER: orbit_user
+      POSTGRES_PASSWORD: orbit_password
+      POSTGRES_DB: orbit_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orbit_user -d orbit_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: orbit_backend
+    environment:
+      - DATABASE_URL=postgresql://orbit_user:orbit_password@db:5432/orbit_db
+      - DATABASE_URL_LOCAL=postgresql://orbit_user:orbit_password@localhost:5432/orbit_db
+      - JWT_SECRET_KEY=orbit_super_secret_jwt_access_key_2026_phase1_safe_dev
+      - JWT_REFRESH_SECRET_KEY=orbit_super_secret_jwt_refresh_key_2026_phase1_safe_dev
+      - ENV=development
+      - DEMO_PASSWORD=Password123!
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python seed.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    container_name: orbit_frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

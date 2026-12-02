@@ -1,0 +1,179 @@
+{
+  "dataset_summary": {
+    "total_samples": 500,
+    "train_samples": 400,
+    "test_samples": 100,
+    "categories": [
+      "NORMAL",
+      "LEGITIMATE_CHANGE",
+      "UNEXPLAINED_CHANGE",
+      "CONFLICT",
+      "MISSING_RECORD"
+    ]
+  },
+  "isolation_forest_metrics": {
+    "total_test_samples": 100,
+    "accuracy": 0.8,
+    "precision": 0.8,
+    "recall": 0.4138,
+    "f1_score": 0.5455,
+    "false_positive_rate": 0.0423,
+    "false_negative_rate": 0.5862,
+    "confusion_matrix": {
+      "true_positives": 12,
+      "false_positives": 3,
+      "true_negatives": 68,
+      "false_negatives": 17
+    }
+  },
+  "ensemble_metrics": {
+    "total_test_samples": 100,
+    "accuracy": 0.81,
+    "precision": 0.8125,
+    "recall": 0.4483,
+    "f1_score": 0.5778,
+    "false_positive_rate": 0.0423,
+    "false_negative_rate": 0.5517,
+    "confusion_matrix": {
+      "true_positives": 13,
+      "false_positives": 3,
+      "true_negatives": 68,
+      "false_negatives": 16
+    }
+  },
+  "terminology_benchmark": {
+    "total_test_phrases": 14,
+    "organ_normalization_accuracy": 0.9286,
+    "negation_status_accuracy": 0.7857,
+    "detailed_results": [
+      {
+        "phrase": "right kidney absent",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "ABSENT",
+        "detected_status": "ABSENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "right renal structure absent",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "ABSENT",
+        "detected_status": "ABSENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "right renal structure not visualized",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "UNCERTAIN",
+        "detected_status": "UNCERTAIN",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "right kidney not seen",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "UNCERTAIN",
+        "detected_status": "UNCERTAIN",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "R kidney absent",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "ABSENT",
+        "detected_status": "ABSENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "non-visualization of right renal structure",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "UNCERTAIN",
+        "detected_status": "UNCERTAIN",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "Right kidney is visualized and appears normal",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "PRESENT",
+        "detected_status": "PRESENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "Left kidney intact and normal",
+        "expected_organ": "LEFT_KIDNEY",
+        "normalized_organ": "LEFT_KIDNEY",
+        "expected_status": "PRESENT",
+        "detected_status": "PRESENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "No evidence of right renal abnormality",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "PRESENT",
+        "detected_status": "PRESENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "Status post right nephrectomy",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": null,
+        "expected_status": "ABSENT",
+        "detected_status": "UNKNOWN",
+        "organ_match": false,
+        "status_match": false
+      },
+      {
+        "phrase": "Empty right renal fossa",
+        "expected_organ": "RIGHT_KIDNEY",
+        "normalized_organ": "RIGHT_KIDNEY",
+        "expected_status": "ABSENT",
+        "detected_status": "UNKNOWN",
+        "organ_match": true,
+        "status_match": false
+      },
+      {
+        "phrase": "Hepatic parenchyma normal",
+        "expected_organ": "LIVER",
+        "normalized_organ": "LIVER",
+        "expected_status": "PRESENT",
+        "detected_status": "UNKNOWN",
+        "organ_match": true,
+        "status_match": false
+      },
+      {
+        "phrase": "Left lung intact",
+        "expected_organ": "LEFT_LUNG",
+        "normalized_organ": "LEFT_LUNG",
+        "expected_status": "PRESENT",
+        "detected_status": "PRESENT",
+        "organ_match": true,
+        "status_match": true
+      },
+      {
+        "phrase": "Heart normal in size",
+        "expected_organ": "HEART",
+        "normalized_organ": "HEART",
+        "expected_status": "PRESENT",
+        "detected_status": "PRESENT",
+        "organ_match": true,
+        "status_match": true
+      }
+    ]
+  },
+  "benchmark_timestamp": "2026-08-27T18:00:00Z",
+  "benchmark_version": "v2.0-synthetic"
+}
